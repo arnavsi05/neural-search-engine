@@ -1,6 +1,7 @@
 """Regenerate GitHub-ready comparison tables and the latency/quality plot."""
 import argparse
 import json
+from io import StringIO
 from pathlib import Path
 
 
@@ -77,7 +78,8 @@ def plot(data, target):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    plt.rcParams.update({"svg.fonttype": "none", "font.family": "DejaVu Sans", "font.size": 11})
+    plt.rcParams.update({"svg.fonttype": "none", "svg.hashsalt": "scifact",
+                         "font.family": "DejaVu Sans", "font.size": 11})
     fig, ax = plt.subplots(figsize=(9.5, 5), layout="constrained")
     palette = {"bm25": "#345577", "dense": "#087F8C", "hybrid": "#296941",
                "reference": "#8C4023", "batched": "#A26307", "selected": "#7135A3"}
@@ -98,10 +100,13 @@ def plot(data, target):
     ax.set(xlabel="Median pipeline p95 across timing passes (ms, log scale)", ylabel="Macro nDCG@10")
     ax.grid(alpha=0.27, which="major")
     ax.set_axisbelow(True)
-    ax.legend(loc="lower right", framealpha=0.95)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), ncols=2, frameon=False)
     fig.suptitle(f"SciFact retrieval quality and latency · {data['queries']} test queries",
                  fontsize=15, fontweight="bold")
-    fig.savefig(target, metadata={"Date": None, "Creator": "benchmark report"})
+    svg = StringIO()
+    fig.savefig(svg, format="svg", metadata={"Date": None, "Creator": "benchmark report"})
+    target.write_text("\n".join(line.rstrip() for line in svg.getvalue().splitlines()) + "\n",
+                      encoding="utf-8")
     plt.close(fig)
 
 

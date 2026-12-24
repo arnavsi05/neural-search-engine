@@ -12,7 +12,7 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual(wins(rows, baseline), {"wins": 1, "losses": 1, "ties": 1})
         self.assertIsNone(percent_change(1, 0))
         self.assertAlmostEqual(percent_change(0.6, 0.5), 20)
-        self.assertEqual(percent_change(6, 10, reduction=True), 40)
+        self.assertEqual(percent_change(3, 8, reduction=True), 62.5)
 
     def test_repeat_latency_and_fixed_quality(self):
         first = {"1": {"ms": 3, "ndcg": 0.5, "recall": 1}}
