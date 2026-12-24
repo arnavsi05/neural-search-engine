@@ -1,0 +1,21 @@
+{
+  "seconds": 11.678018093999981,
+  "bytes": 8022062,
+  "device": "cuda",
+  "threads": 2,
+  "manifest": {
+    "format": 1,
+    "backend": "faiss.IndexFlatIP",
+    "corpus_sha256": "caddeb1895ec7f6bcd73ccc442b3d754f3ba0a11c3d323bff157cc2c9eae2ce0",
+    "count": 5183,
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "max_length": 256,
+    "text_preparation": "title + one space + abstract, strip outer whitespace",
+    "normalization": "L2",
+    "dimension": 384,
+    "dtype": "float32",
+    "ids.json_sha256": "cfeec836fffdc13715a2b9b676c5e1417a708bed0e28831b4d97439a84ff0826",
+    "dense.faiss_sha256": "db3e38867dac310676258cf16e391967a84858646d56e35fe82a809a3f8b9ac8"
+  }
+}

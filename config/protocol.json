@@ -1,0 +1,19 @@
+{
+  "seed": 2601,
+  "train_sample": 12,
+  "depths": [10, 25, 50],
+  "batches": [1, 8, 16],
+  "selection": "Lowest development pipeline p95 among runs within 0.005 absolute nDCG@10 of the best, then smaller depth, then smaller batch.",
+  "ndcg_tolerance": 0.005,
+  "k": 10,
+  "candidates_per_retriever": 100,
+  "rrf_constant": 60,
+  "test_passes": 3,
+  "warmup_queries": 10,
+  "query_order": "Ascending string query ID",
+  "run_order": "Forward for odd passes, reverse for even passes",
+  "concurrency": 1,
+  "threads": 2,
+  "reference_depth": 50,
+  "reference_batch": 1
+}

@@ -1,0 +1,20 @@
+{
+    "mode": "rerank",
+    "elapsed_ms": 253.5559079997256,
+    "hits": [
+        {
+            "id": "37549932",
+            "rank": 1,
+            "title": "Antiapoptotic BCL-2 is required for maintenance of a model leukemia.",
+            "snippet": "Resistance to apoptosis, often achieved by the overexpression of antiapoptotic proteins, is common and perhaps required in the genesis of cancer. However, it remains uncertain whether apoptotic defects are essential for tumor maintenance. T\u2026",
+            "score": 4.318296432495117,
+            "score_meaning": "cross-encoder logit",
+            "components": {
+                "bm25_rank": null,
+                "dense_rank": 1,
+                "rrf_score": 0.01639344262295082,
+                "reranker_score": 4.318296432495117
+            }
+        }
+    ]
+}

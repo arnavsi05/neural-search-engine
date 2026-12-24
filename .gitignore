@@ -3,3 +3,11 @@ __pycache__/
 data/scifact/
 *.zip
 *.npy
+.venv-*/
+mlruns/
+mlartifacts/
+*.faiss
+*.pt
+*.pth
+*.safetensors
+results/work/
