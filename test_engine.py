@@ -20,8 +20,6 @@ class DemoTests(unittest.TestCase):
         self.assertEqual(engine.top_ids(["z","a"], [1,1], 2), ["a","z"])
 
 
-# Replace False with True on each decorator when you start that checkpoint.
-@unittest.skipUnless(False, "Enable for checkpoint 1")
 class KeywordTests(unittest.TestCase):
     def test_search(self):
         search = engine.build_bm25(DOCS)
@@ -29,6 +27,14 @@ class KeywordTests(unittest.TestCase):
         self.assertEqual(search("  "), [])
         self.assertEqual(search("xyzzy"), [])
         self.assertEqual(len(search("water", 1)), 1)
+        self.assertEqual(search("SOLAR batteries!", 50), ["b"])
+        self.assertEqual(search("bicycle routes"), [])
+        self.assertEqual(engine.build_bm25({"b": "water", "a": "water"})("water"),
+                         ["a", "b"])
+        self.assertEqual(engine.build_bm25({"a": "water", "b": "air"})("water"), ["a"])
+        for limit in (0, -1, True, 1.5):
+            with self.assertRaisesRegex(ValueError, "positive integer"):
+                search("", limit)
 
 
 @unittest.skipUnless(False, "Enable for checkpoint 2")

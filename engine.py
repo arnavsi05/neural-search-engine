@@ -1,4 +1,4 @@
-"""Implement the four checkpoints here. Run python -m unittest -v as you go."""
+"""Reusable retrieval builders and relevance metrics."""
 import re
 
 
@@ -6,8 +6,14 @@ def tokens(text):
     return re.findall(r"\w+", text.lower())
 
 
+def positive_int(value, name="k"):
+    if type(value) is not int or value < 1:
+        raise ValueError(f"{name} must be a positive integer")
+
+
 def top_ids(ids, scores, k):
     """Sort by descending score, then ascending string ID. Keep at most k."""
+    positive_int(k)
     if len(ids) != len(scores):
         raise ValueError("Each document needs one score.")
     ranked = sorted(zip(ids, scores), key=lambda pair: (-float(pair[1]), pair[0]))
@@ -19,6 +25,7 @@ def build_overlap(docs):
     index = {key: set(tokens(value)) for key, value in docs.items()}
 
     def search(query, k=10):
+        positive_int(k)
         wanted = set(tokens(query))
         counts = {key: len(wanted & words) for key, words in index.items()}
         matches = [key for key in counts if counts[key] > 0]
@@ -28,10 +35,29 @@ def build_overlap(docs):
 
 
 def build_bm25(docs):
-    # TODO 1. Import BM25Okapi here. Keep the same order for IDs and texts.
-    # Build the index once. Return a function search(query, k=10) like the one above.
-    # Ignore documents with no shared token. An empty query should return [].
-    raise NotImplementedError("Start with checkpoint 1 in SPEC.md")
+    from rank_bm25 import BM25Okapi
+
+    ids = list(docs)
+    documents = [tokens(docs[doc_id]) for doc_id in ids]
+    postings = {}
+    for row, words in enumerate(documents):
+        for word in set(words):
+            postings.setdefault(word, set()).add(row)
+    index = BM25Okapi(documents) if postings else None
+
+    def search(query, k=10):
+        positive_int(k)
+        words = tokens(query)
+        rows = set()
+        for word in words:
+            rows.update(postings.get(word, ()))
+        if not rows:
+            return []
+        rows = list(rows)
+        scores = index.get_batch_scores(words, rows)
+        return top_ids([ids[row] for row in rows], scores, k)
+
+    return search
 
 
 def build_dense(docs):
