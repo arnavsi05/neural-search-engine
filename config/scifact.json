@@ -1,0 +1,49 @@
+{
+  "protocol": {
+    "seed": 2601,
+    "train_sample": 12,
+    "depths": [
+      10,
+      25,
+      50
+    ],
+    "batches": [
+      1,
+      8,
+      16
+    ],
+    "selection": "Lowest development pipeline p95 among runs within 0.005 absolute nDCG@10 of the best, then smaller depth, then smaller batch.",
+    "ndcg_tolerance": 0.005,
+    "k": 10,
+    "candidates_per_retriever": 100,
+    "rrf_constant": 60,
+    "test_passes": 3,
+    "warmup_queries": 10,
+    "query_order": "Ascending string query ID",
+    "run_order": "Forward for odd passes, reverse for even passes",
+    "concurrency": 1,
+    "threads": 2,
+    "reference_depth": 50,
+    "reference_batch": 1
+  },
+  "selected": {
+    "depth": 25,
+    "batch": 16
+  },
+  "train_query_ids": [
+    "10",
+    "1258",
+    "1334",
+    "336",
+    "369",
+    "420",
+    "724",
+    "730",
+    "747",
+    "844",
+    "856",
+    "935"
+  ],
+  "train_device": "cuda",
+  "train_source_revision": "8152ce0f12febe45bbb8cd32d50b3f922e32b273"
+}
