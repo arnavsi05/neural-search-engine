@@ -1,2 +1,9 @@
-rank-bm25
-sentence-transformers
+-r requirements-offline.txt
+torch==2.7.1
+sentence-transformers==4.1.0
+transformers==4.51.3
+huggingface-hub==0.32.4
+safetensors==0.5.3
+threadpoolctl==3.6.0
+mlflow==2.22.0
+matplotlib==3.10.3

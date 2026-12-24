@@ -37,7 +37,6 @@ class KeywordTests(unittest.TestCase):
                 search("", limit)
 
 
-@unittest.skipUnless(False, "Enable for checkpoint 2")
 class DenseTests(unittest.TestCase):
     def test_search(self):
         search = engine.build_dense(DOCS)
@@ -46,17 +45,20 @@ class DenseTests(unittest.TestCase):
         self.assertEqual(len(set(result)), 3)
         self.assertEqual(result, search("solar batteries", 3))
         self.assertEqual(search(" "), [])
+        self.assertEqual(search("bicycle routes", 1), ["a"])
 
 
-@unittest.skipUnless(False, "Enable for checkpoint 3")
 class FusionTests(unittest.TestCase):
     def test_rrf(self):
         self.assertEqual(engine.fuse(["a","b"], ["c","b"]), ["b","a","c"])
         self.assertEqual(engine.fuse([], ["b","a"], 1), ["b"])
         self.assertEqual(engine.fuse([], []), [])
+        self.assertEqual(engine.fuse(["a", "d", "b"], ["b", "a"], constant=1),
+                         ["a", "b", "d"])
+        self.assertEqual(engine.fuse(["z", "z", "z"], ["b", "a"]), ["b", "z", "a"])
+        self.assertEqual(engine.fuse(["z"], ["a"]), ["a", "z"])
 
 
-@unittest.skipUnless(False, "Enable for checkpoint 4")
 class MetricTests(unittest.TestCase):
     def test_metrics(self):
         recall, gain = engine.metrics(["x","a"], {"a","b"}, 2)
@@ -65,3 +67,17 @@ class MetricTests(unittest.TestCase):
         self.assertEqual(engine.metrics([], {"a"}), (0,0))
         self.assertEqual(engine.metrics(["a","b"], {"a","b"}), (1,1))
         self.assertEqual(engine.metrics(["x","b"], {"b"}, 1), (0,0))
+
+    def test_duplicates_and_missing_labels(self):
+        from math import log2
+
+        recall, gain = engine.metrics(["a", "a", "b"], {"a", "b", "c"}, 3)
+        self.assertAlmostEqual(recall, 2 / 3)
+        self.assertAlmostEqual(gain, 1.5 / (1.5 + 1 / log2(3)))
+        self.assertEqual(engine.metrics(["a"], set()), (0, 0))
+
+    def test_independent_ndcg(self):
+        from sklearn.metrics import ndcg_score
+
+        _, gain = engine.metrics(["x", "a", "b", "y"], {"a", "b"}, 3)
+        self.assertAlmostEqual(gain, ndcg_score([[0, 1, 1, 0]], [[4, 3, 2, 1]], k=3))
